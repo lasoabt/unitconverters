@@ -80,4 +80,8 @@
   <url><loc>https://unit-converters.org/hours-to-seconds/</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://unit-converters.org/privacy-policy.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://unit-converters.org/terms-of-service.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
+    <!-- blog:start -->
+    <url><loc>https://unit-converters.org/blog/</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+    <url><loc>https://unit-converters.org/blog/how-to-convert-kg-to-lbs/</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+    <!-- blog:end -->
 </urlset>

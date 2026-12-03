@@ -129,6 +129,7 @@ const footer = `
             <p>&copy; 2026 UnitConverter. Free online unit conversion tool.</p>
             <div class="footer-links">
                 <a href="/">All converters</a>
+                <a href="/blog/">Blog</a>
                 <a href="/privacy-policy.html">Privacy Policy</a>
                 <a href="/terms-of-service.html">Terms of Service</a>
             </div>
@@ -249,9 +250,12 @@ fs.writeFileSync(indexFile, index);
 // The sitemap
 const today = new Date().toISOString().slice(0, 10);
 const urls = [`${SITE}/`, ...PAIRS.map(([a, b]) => `${SITE}/${slugOf(a, b)}/`), `${SITE}/privacy-policy.html`, `${SITE}/terms-of-service.html`];
+// Keep the blog's entries (scripts/build-blog.mjs writes them between two markers)
+const oldSitemap = fs.existsSync(path.join(ROOT, 'sitemap.xml')) ? fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8') : '';
+const blogEntries = oldSitemap.includes('<!-- blog:start -->') ? '    ' + oldSitemap.slice(oldSitemap.indexOf('<!-- blog:start -->'), oldSitemap.indexOf('<!-- blog:end -->') + 17) + '\n' : '';
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>${u === `${SITE}/` ? '1.0' : u.endsWith('.html') ? '0.3' : '0.8'}</priority></url>`).join('\n')}
-</urlset>
+${blogEntries}</urlset>
 `);
 console.log(`${made} conversion pages, the home page links and ${urls.length} sitemap entries`);
