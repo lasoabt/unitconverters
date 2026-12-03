@@ -121,6 +121,8 @@ const head = (title, description, canonical, jsonld) => `<!DOCTYPE html>
     <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>`;
 
+// Links to the sister sites (also put in the home page footer below)
+const SISTERS = '<p class="sister-sites">More free tools: <a href="https://whatsmytools.org/">WhatsMyTools</a> · <a href="https://jpg2png.net/">JPG2PNG image converter</a></p>';
 const footer = `
     <footer class="footer">
         <div class="container">
@@ -130,6 +132,7 @@ const footer = `
                 <a href="/privacy-policy.html">Privacy Policy</a>
                 <a href="/terms-of-service.html">Terms of Service</a>
             </div>
+            ${SISTERS}
         </div>
     </footer>
     <script src="/js/converters.js"></script>

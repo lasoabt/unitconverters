@@ -789,3 +789,12 @@ body {
     color: #92400e;
     font-weight: 900;
 }
+.sister-sites {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+.sister-sites a {
+    color: inherit;
+}
