@@ -13,7 +13,7 @@ const UnitConverters = {
             mi: 1609.344
         },
         convert: function(value, fromUnit, toUnit) {
-            if (!value || isNaN(value)) return '';
+            if (value === '' || value === null || value === undefined || isNaN(value)) return '';
             
             const meters = value * this.factors[fromUnit];
             const result = meters / this.factors[toUnit];
@@ -21,7 +21,7 @@ const UnitConverters = {
             return this.formatResult(result);
         },
         getFormula: function(value, fromUnit, toUnit) {
-            if (!value || isNaN(value)) return '';
+            if (value === '' || value === null || value === undefined || isNaN(value)) return '';
             
             const fromFactor = this.factors[fromUnit];
             const toFactor = this.factors[toUnit];
@@ -52,7 +52,7 @@ const UnitConverters = {
             t: 1000
         },
         convert: function(value, fromUnit, toUnit) {
-            if (!value || isNaN(value)) return '';
+            if (value === '' || value === null || value === undefined || isNaN(value)) return '';
             
             const kg = value * this.factors[fromUnit];
             const result = kg / this.factors[toUnit];
@@ -60,7 +60,7 @@ const UnitConverters = {
             return this.formatResult(result);
         },
         getFormula: function(value, fromUnit, toUnit) {
-            if (!value || isNaN(value)) return '';
+            if (value === '' || value === null || value === undefined || isNaN(value)) return '';
             
             const fromFactor = this.factors[fromUnit];
             const toFactor = this.factors[toUnit];
@@ -93,7 +93,7 @@ const UnitConverters = {
             tsp: 0.00492892    // US teaspoon
         },
         convert: function(value, fromUnit, toUnit) {
-            if (!value || isNaN(value)) return '';
+            if (value === '' || value === null || value === undefined || isNaN(value)) return '';
             
             const liters = value * this.factors[fromUnit];
             const result = liters / this.factors[toUnit];
@@ -101,7 +101,7 @@ const UnitConverters = {
             return this.formatResult(result);
         },
         getFormula: function(value, fromUnit, toUnit) {
-            if (!value || isNaN(value)) return '';
+            if (value === '' || value === null || value === undefined || isNaN(value)) return '';
             
             const fromFactor = this.factors[fromUnit];
             const toFactor = this.factors[toUnit];
@@ -123,7 +123,7 @@ const UnitConverters = {
     // Temperature conversions (special handling required)
     temperature: {
         convert: function(value, fromUnit, toUnit) {
-            if (!value || isNaN(value)) return '';
+            if (value === '' || value === null || value === undefined || isNaN(value)) return '';
             
             const num = parseFloat(value);
             let celsius;
@@ -168,7 +168,7 @@ const UnitConverters = {
             return parseFloat(result.toFixed(4));
         },
         getFormula: function(value, fromUnit, toUnit) {
-            if (!value || isNaN(value)) return '';
+            if (value === '' || value === null || value === undefined || isNaN(value)) return '';
             
             const formulas = {
                 'c-f': `${value}°C × 9/5 + 32 = ${this.convert(value, fromUnit, toUnit)}°F`,
@@ -201,7 +201,7 @@ const UnitConverters = {
             sqmi: 2590000
         },
         convert: function(value, fromUnit, toUnit) {
-            if (!value || isNaN(value)) return '';
+            if (value === '' || value === null || value === undefined || isNaN(value)) return '';
             
             const sqm = value * this.factors[fromUnit];
             const result = sqm / this.factors[toUnit];
@@ -209,7 +209,7 @@ const UnitConverters = {
             return this.formatResult(result);
         },
         getFormula: function(value, fromUnit, toUnit) {
-            if (!value || isNaN(value)) return '';
+            if (value === '' || value === null || value === undefined || isNaN(value)) return '';
             
             const fromFactor = this.factors[fromUnit];
             const toFactor = this.factors[toUnit];
@@ -236,7 +236,7 @@ const UnitConverters = {
             'knot': 0.514444
         },
         convert: function(value, fromUnit, toUnit) {
-            if (!value || isNaN(value)) return '';
+            if (value === '' || value === null || value === undefined || isNaN(value)) return '';
             
             const ms = value * this.factors[fromUnit];
             const result = ms / this.factors[toUnit];
@@ -244,7 +244,7 @@ const UnitConverters = {
             return this.formatResult(result);
         },
         getFormula: function(value, fromUnit, toUnit) {
-            if (!value || isNaN(value)) return '';
+            if (value === '' || value === null || value === undefined || isNaN(value)) return '';
             
             const fromFactor = this.factors[fromUnit];
             const toFactor = this.factors[toUnit];
@@ -271,7 +271,7 @@ const UnitConverters = {
             'CNY': 6.45
         },
         convert: function(value, fromUnit, toUnit) {
-            if (!value || isNaN(value)) return '';
+            if (value === '' || value === null || value === undefined || isNaN(value)) return '';
             
             // Convert to USD first, then to target currency
             const usdValue = value / this.rates[fromUnit];
@@ -280,7 +280,7 @@ const UnitConverters = {
             return parseFloat(result.toFixed(2));
         },
         getFormula: function(value, fromUnit, toUnit) {
-            if (!value || isNaN(value)) return '';
+            if (value === '' || value === null || value === undefined || isNaN(value)) return '';
             
             const rate = (this.rates[toUnit] / this.rates[fromUnit]);
             return `${value} ${fromUnit} × ${rate.toFixed(4)} = ${this.convert(value, fromUnit, toUnit)} ${toUnit}`;
@@ -300,7 +300,7 @@ const UnitConverters = {
             ms: 0.001
         },
         convert: function(value, fromUnit, toUnit) {
-            if (!value || isNaN(value)) return '';
+            if (value === '' || value === null || value === undefined || isNaN(value)) return '';
             
             const seconds = value * this.factors[fromUnit];
             const result = seconds / this.factors[toUnit];
@@ -308,7 +308,7 @@ const UnitConverters = {
             return this.formatResult(result);
         },
         getFormula: function(value, fromUnit, toUnit) {
-            if (!value || isNaN(value)) return '';
+            if (value === '' || value === null || value === undefined || isNaN(value)) return '';
             
             const fromFactor = this.factors[fromUnit];
             const toFactor = this.factors[toUnit];
