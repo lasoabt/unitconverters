@@ -358,3 +358,16 @@ unitconverter/
 - Add advanced features like unit search and favorites
 
 The unit converter is now fully functional with professional-grade features, matching the quality and functionality of unitconverters.net while maintaining simplicity and fast performance.
+## Plan: 3 more blog articles (17 Dec 2026), approved 17 Dec
+Same style as "How to convert kg to lbs": worked examples, a quick table, about 900–1,100 words.
+1. [x] **How to Convert Celsius to Fahrenheit (Plus a Quick Mental Trick)** ("celsius to fahrenheit formula"): exact formula, "double it and add 30" shortcut, common temperatures table, oven temperatures. Tools: /celsius-to-fahrenheit/, /fahrenheit-to-celsius/
+2. [x] **How Many Cups in a Litre? US vs UK Cups Explained** ("cups to liters", "how many ml in a cup"): US cup 236.6 ml, metric cup 250 ml, old UK cup, recipe tips, table. Tools: /cups-to-ml/, /cups-to-liters/, /liters-to-cups/
+3. [x] **Stone to KG: How to Convert UK Body Weight** ("stone to kg"): 1 st = 14 lb = 6.35 kg, stones and pounds to kg step by step, table, reverse. Tools: /stone-to-kg/, /kg-to-stone/, /stone-to-lbs/
+- [x] Build, check pages, commit only the blog files; owner reads, then pushes
+
+### Review: 3 more articles (17 Dec 2026)
+- New in `blog/posts/`: `celsius-to-fahrenheit.html`, `how-many-cups-in-a-liter.html`, `stone-to-kg.html` (about 650–750 words each, plus tables), each with its own Google description.
+- Numbers match the converters (US cup 236.588 ml, 4.226757 cups per liter, 6.35029 kg per stone); every table value recalculated. Cups article says the converters use US cups.
+- Built: 4 articles; blog home, sitemap and the kg-to-lbs article's "More articles" list updated. Checked at phone size: one H1, canonical, schema, no broken links, no errors.
+- No pictures yet. Your uncommitted `wrangler.jsonc` and `server.log` were left alone.
+- Owner: read the articles, then push.
