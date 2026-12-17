@@ -372,7 +372,7 @@ Same style as "How to convert kg to lbs": worked examples, a quick table, about 
 - No pictures yet. Your uncommitted `wrangler.jsonc` and `server.log` were left alone.
 - Owner: read the articles, then push.
 
-# Plan: more search traffic (17 Dec 2026), approved 17 Dec (A done)
+# Plan: more search traffic (17 Dec 2026), approved 17 Dec (A, B done)
 
 ## What Search Console shows (last 16 months)
 - 0 clicks, 164 impressions. Google only shows the home page (average position 56). None of the 78 converter pages has appeared yet, because they only went live on 3 Dec.
@@ -394,12 +394,12 @@ Same style as "How to convert kg to lbs": worked examples, a quick table, about 
 - [x] All converter pages: title ending "| UnitConverter" becomes "| Unit-Converters.org" (one simple find-and-replace)
 
 ## B. Make the 10 most-searched converters worth indexing
-- [ ] kg-to-lbs, lbs-to-kg, cm-to-inches, inches-to-cm, feet-to-cm, celsius-to-fahrenheit, ml-to-cups, stone-to-kg, km-to-miles, miles-to-km: add a short unique section to each, with:
+- [x] kg-to-lbs, lbs-to-kg, cm-to-inches, inches-to-cm, feet-to-cm, celsius-to-fahrenheit, ml-to-cups, stone-to-kg, km-to-miles, miles-to-km: add a short unique section to each, with:
   - a one-line answer (e.g. "1 kg = 2.20462 lb")
   - a worked example
   - common real-life values (body weight, height, oven temperatures, recipe amounts)
   - an FAQ, and a link to the matching blog article
-- [ ] Check the numbers against the converter's own factors; check desktop + phone; commit only these files; owner pushes; I check it's live
+- [x] Check the numbers against the converter's own factors; check desktop + phone; commit only these files; owner pushes; I check it's live
 
 ## C. Recheck
 - [ ] Search Console in mid-January 2027: how many converter pages are indexed? If B helped, do the next 10
@@ -409,3 +409,10 @@ Same style as "How to convert kg to lbs": worked examples, a quick table, about 
 - Converter page titles now end "| Unit-Converters.org" (changed in scripts/build-pages.mjs). The blog name is now "Unit-Converters.org" (changed in scripts/build-blog.mjs). Both were rebuilt.
 - Checked all 85 sitemap pages on desktop + phone: one H1 each, valid structured data, no sideways scroll, no errors.
 - server.log and wrangler.jsonc were left out of the commit (owner's changes).
+
+### Review: step B (17 Dec 2026)
+- The 10 pages (kg-to-lbs, lbs-to-kg, cm-to-inches, inches-to-cm, feet-to-cm, celsius-to-fahrenheit, ml-to-cups, stone-to-kg, km-to-miles, miles-to-km) each got a guide under the chart. It has a mental-maths shortcut, everyday values (body weight in kg/lbs/stone, height chart, oven temperatures, TV sizes, running distances, speed limits), notes such as US vs metric cups, and 2 extra questions plus links to related pages and blog articles.
+- Every number in the guides is calculated with the site's own converter at build time, so it always matches the calculator.
+- These 10 pages now also show their questions on the page. Before, the FAQ only existed in the structured data, and Google wants it visible. The other 67 pages still have FAQ data that isn't visible on the page; worth fixing later the same way.
+- Done in scripts/build-pages.mjs: an EXTRA block, a few lines in page() and one style line. The other 67 pages changed only by that style line.
+- Checked the 10 pages plus 2 ordinary ones on desktop + phone: one H1, valid structured data, no broken links, no sideways scroll, no errors.
