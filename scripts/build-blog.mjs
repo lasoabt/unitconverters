@@ -16,7 +16,7 @@ import path from 'node:path';
 
 // ---- Site settings ----
 const SITE = 'https://unit-converters.org';
-const NAME = 'UnitConverter';
+const NAME = 'Unit-Converters.org';
 const ROOT = '.';                                  // the folder the website is served from
 const POSTS = 'blog/posts';                        // where the article files are (kept out of the live site by .assetsignore)
 const TEMPLATE = 'kg-to-lbs/index.html';           // a page whose header, footer and scripts the blog reuses

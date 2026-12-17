@@ -145,7 +145,7 @@ function page(a, b) {
   const slug = slugOf(a, b);
   const canonical = `${SITE}/${slug}/`;
   const one = nice(convert(1, a, b));
-  const title = `${short(a)} to ${short(b)} Converter – ${cap(UNITS[a][1])} to ${cap(pb)} | UnitConverter`;
+  const title = `${short(a)} to ${short(b)} Converter – ${cap(UNITS[a][1])} to ${cap(pb)} | Unit-Converters.org`;
   const description = cat === 'temperature'
     ? `Convert ${UNITS[a][1]} to ${pb} instantly. Formula, worked examples and a ${sa} to ${sb} chart. Free, fast and accurate.`
     : `Convert ${UNITS[a][1]} to ${pb} instantly. 1 ${na} = ${one} ${pb}. Formula, examples and a ${sa} to ${sb} chart. Free and accurate.`;

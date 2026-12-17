@@ -371,3 +371,41 @@ Same style as "How to convert kg to lbs": worked examples, a quick table, about 
 - Built: 4 articles; blog home, sitemap and the kg-to-lbs article's "More articles" list updated. Checked at phone size: one H1, canonical, schema, no broken links, no errors.
 - No pictures yet. Your uncommitted `wrangler.jsonc` and `server.log` were left alone.
 - Owner: read the articles, then push.
+
+# Plan: more search traffic (17 Dec 2026), approved 17 Dec (A done)
+
+## What Search Console shows (last 16 months)
+- 0 clicks, 164 impressions. Google only shows the home page (average position 56). None of the 78 converter pages has appeared yet, because they only went live on 3 Dec.
+- Searches are general ones like "length unit converter", "feet converter" and "unit converter", where big sites dominate. Our chance is the specific pages ("kg to lbs", "cups to ml"), once Google indexes them.
+- Problems found:
+  - The home page has **two H1s** (the logo and the main heading).
+  - Its title is about 85 characters and ends in "2026"; the description is 290 characters.
+  - The 78 converter pages are short (about 215 words) and built from the same template, so Google may decide they aren't worth indexing.
+  - Titles end "| UnitConverter", which doesn't match the address unit-converters.org.
+  - http://unit-converters.org shows the page instead of redirecting to https.
+- The old address www.unit-converters.org/th/volume/oz-to-liter.html is from a previous owner. www doesn't exist now, so it will drop out by itself and nothing is needed.
+
+## Owner (no code)
+- [ ] Cloudflare: SSL/TLS > Edge Certificates > turn on **Always Use HTTPS**
+- [ ] Search Console: Sitemaps > resubmit sitemap.xml; URL inspection > Request indexing for the home page, kg-to-lbs, lbs-to-kg, cm-to-inches, inches-to-cm, feet-to-cm, celsius-to-fahrenheit, ml-to-cups, stone-to-kg, km-to-miles and the 3 newest blog articles
+
+## A. Quick fixes
+- [x] Home page: the logo becomes a div (looks the same), leaving one H1; shorter title (about 55 characters) and description (about 150)
+- [x] All converter pages: title ending "| UnitConverter" becomes "| Unit-Converters.org" (one simple find-and-replace)
+
+## B. Make the 10 most-searched converters worth indexing
+- [ ] kg-to-lbs, lbs-to-kg, cm-to-inches, inches-to-cm, feet-to-cm, celsius-to-fahrenheit, ml-to-cups, stone-to-kg, km-to-miles, miles-to-km: add a short unique section to each, with:
+  - a one-line answer (e.g. "1 kg = 2.20462 lb")
+  - a worked example
+  - common real-life values (body weight, height, oven temperatures, recipe amounts)
+  - an FAQ, and a link to the matching blog article
+- [ ] Check the numbers against the converter's own factors; check desktop + phone; commit only these files; owner pushes; I check it's live
+
+## C. Recheck
+- [ ] Search Console in mid-January 2027: how many converter pages are indexed? If B helped, do the next 10
+
+### Review: step A (17 Dec 2026)
+- Home page: the logo is now a div, leaving one H1; the screenshots before and after are pixel-identical. Title is now 55 characters, "Free Unit Converter: Length, Weight, Temperature & More". The description is now 145 characters; the "currency" mention is gone, since there's no currency converter. og and twitter tags match, and og:site_name is "Unit-Converters.org".
+- Converter page titles now end "| Unit-Converters.org" (changed in scripts/build-pages.mjs). The blog name is now "Unit-Converters.org" (changed in scripts/build-blog.mjs). Both were rebuilt.
+- Checked all 85 sitemap pages on desktop + phone: one H1 each, valid structured data, no sideways scroll, no errors.
+- server.log and wrangler.jsonc were left out of the commit (owner's changes).
