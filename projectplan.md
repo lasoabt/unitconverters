@@ -416,3 +416,13 @@ Same style as "How to convert kg to lbs": worked examples, a quick table, about 
 - These 10 pages now also show their questions on the page. Before, the FAQ only existed in the structured data, and Google wants it visible. The other 67 pages still have FAQ data that isn't visible on the page; worth fixing later the same way.
 - Done in scripts/build-pages.mjs: an EXTRA block, a few lines in page() and one style line. The other 67 pages changed only by that style line.
 - Checked the 10 pages plus 2 ordinary ones on desktop + phone: one H1, valid structured data, no broken links, no sideways scroll, no errors.
+
+## Plan: show the FAQ on the other 67 converter pages (17 Dec 2026), asked for by owner
+Each converter page has 2 questions in its FAQ structured data, but only the 10 guide pages show them. Google wants FAQ data to match visible content.
+- [x] scripts/build-pages.mjs: always add the "Questions" section under the chart (the guide text only on the 10 guide pages); the guide pages' output should not change
+- [x] Rebuild, check all pages on desktop + phone, commit; owner pushes; I check it's live
+
+### Review: visible FAQ (17 Dec 2026)
+- All 77 converter pages now show a "Questions" section under the chart, matching their FAQ structured data. In scripts/build-pages.mjs the section is always built, and the guide text is only added on the 10 guide pages, whose output didn't change.
+- Showing the questions exposed a grammar slip in the generated wording ("in a acre"). The builder now uses "an" for acre, inch, ounce and hour; inches-to-cm was the only guide page affected.
+- Checked all 85 sitemap pages on desktop + phone: one H1, valid structured data, no broken links, no sideways scroll, no errors.

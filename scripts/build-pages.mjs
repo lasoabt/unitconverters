@@ -252,15 +252,14 @@ function page(a, b) {
     .map(([x, y]) => `<li><a href="/${slugOf(x, y)}/">${short(x)} to ${short(y)}</a></li>`).join('');
   const faq = cat === 'temperature'
     ? [[`How do you convert ${UNITS[a][1]} to ${pb}?`, `Use ${how.formula}.`], [`What is 0 ${sa} in ${sb}?`, `0 ${sa} = ${nice(convert(0, a, b))} ${sb}.`]]
-    : [[`How many ${pb} are in a ${na}?`, `1 ${na} = ${one} ${pb}.`], [`How do you convert ${UNITS[a][1]} to ${pb}?`, how.text.replace(/<[^>]+>/g, '')]];
+    : [[`How many ${pb} are in ${/^([aeio]|hour)/.test(na) ? 'an' : 'a'} ${na}?`, `1 ${na} = ${one} ${pb}.`], [`How do you convert ${UNITS[a][1]} to ${pb}?`, how.text.replace(/<[^>]+>/g, '')]];
   const extra = EXTRA[slug];
   if (extra) faq.push(...extra.faq);
-  // Pages with a guide also show their questions (structured data should match what's on the page)
-  const guide = extra ? `<section class="guide">
-            ${extra.guide}
-            <h2>Questions</h2>
+  // Every page shows its questions (structured data should match what's on the page); the 10 guide pages also get their guide
+  const guide = `<section class="guide">
+            ${extra ? extra.guide + '\n            ' : ''}<h2>Questions</h2>
             ${faq.map(([q, ans]) => `<h3>${q}</h3><p>${ans}</p>`).join('\n            ')}
-            </section>` : '';
+            </section>`;
   const jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
